@@ -77,6 +77,12 @@ func (*GCPMachineTemplate) ValidateUpdate(_ context.Context, oldObj, r *infrav1.
 		unstructured.RemoveNestedField(newGCPMachineTemplateSpec, "template", "spec", fieldName)
 	}
 
+	// Spectro (PCP-268): allow ipForwarding to be set on update when the old template did not have it
+	// (templates created before the field existed or before its default was applied).
+	if oldIPForwarding, found, _ := unstructured.NestedFieldNoCopy(oldGCPMachineTemplateSpec, "template", "spec", "ipForwarding"); !found || oldIPForwarding == nil {
+		unstructured.RemoveNestedField(newGCPMachineTemplateSpec, "template", "spec", "ipForwarding")
+	}
+
 	if !reflect.DeepEqual(oldGCPMachineTemplateSpec, newGCPMachineTemplateSpec) {
 		return nil, apierrors.NewInvalid(infrav1.GroupVersion.WithKind("GCPMachineTemplate").GroupKind(), r.Name, field.ErrorList{
 			field.Forbidden(field.NewPath("spec"), "cannot be modified"),
