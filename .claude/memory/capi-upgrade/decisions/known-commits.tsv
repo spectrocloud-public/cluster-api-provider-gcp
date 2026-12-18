@@ -57,3 +57,5 @@ cf4d2449  F3  SKIP           docs clusterclass — upstream
 # --- reviewer-applied 2026-12-18 (PR #334 round 2 verdict) ---
 07401064  M   PICK           reviewer-applied (PR #334 r2): CAPx memory scaffolding under .claude/memory/ — fork-owned; T has only .claude/skills/
 af867085  M   PICK           reviewer-applied (PR #334 r2): capi-upgrade.conf quoting fix under .claude/memory/conf — fork-owned
+# --- human-applied 2026-12-18 (PR #334 Gate-1 decision by @AmitSahastra: Q3=A) ---
+ea433395  M*  PICK           human (PR #334 Q3-A): v1.12-cycle ledgers + parity notes (history; skip-commits comments cite notes/parity/capi-1.12-parity.md). Code PR MUST also carry the Gate-1-approved v1.13.1 ledgers, or the next cycle starts from v1.12 decisions only
