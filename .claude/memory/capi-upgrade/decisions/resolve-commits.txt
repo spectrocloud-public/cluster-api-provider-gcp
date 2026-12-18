@@ -11,3 +11,11 @@ e97ddf43   # Spectro CICD integration — conflict on Dockerfile, Makefile (mech
 0c6fb0e0   # Resolved route delete issue — conflict on cloud/services/compute/networks/{reconcile,service}.go
 38428b73   # PCP-268 GCPMachineTemplate ref fix — conflict on webhooks/gcpmachinetemplate_webhook.go
 eb9fc94c   # Self-hosted runner changes — conflict on .github/workflows/spectro-release.yaml (downstream of e97ddf43)
+
+# --- reviewer-applied 2026-12-18 (PR #334 round 1): re-key PR #282 Gate-1 PICK-RESOLVE decisions onto the v1.12-replayed SHAs ---
+# (rows above this block are v1.12 cycle, pre-replay SHAs — kept as history; they match nothing in F..S)
+02904465   # reviewer-applied: Spectro CICD integration — same commit as e97ddf43 (human PICK-RESOLVE @ PR #282); fork-owned build wiring (rules.tsv PICK class); conflict = Dockerfile/Makefile
+481b67c8   # reviewer-applied: Self-hosted runner — patch-id EQUAL to eb9fc94c (human PICK-RESOLVE @ PR #282); conflicts only because spectro-release.yaml is created by 02904465
+2918ce51   # reviewer-applied: Dockerfile builder-image path (hardened-images) — fork-owned build wiring; downstream of 02904465 (applies clean on 02904465's Dockerfile)
+a9a998e2   # reviewer-applied: PCP-268 GCPMachineTemplate ref fix — same commit as 38428b73 (human PICK-RESOLVE @ PR #282). RESOLVER: keep upstream 448b40c1 RemoveNestedField loop + typed admission (4d5e2f55); add ONLY the ipForwarding nil-tolerance. Do NOT take fork file wholesale (would REGRESS + not compile)
+a4582002   # reviewer-applied: /healthz+/readyz in controller-only mode (CrashLoop fix) — mandatory companion of 4b3ee2a0; applies clean once 4b3ee2a0 lands

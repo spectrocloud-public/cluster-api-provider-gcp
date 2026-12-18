@@ -11,3 +11,12 @@ eb9fc94c     L     Self-hosted runner — conflict only on .github/workflows/spe
 e41bf6ae     L     F4 Instance Size / NodePoolVersion. CONTRACT-CROSSING: source uses MachinePool from cluster-api/exp/api/v1beta1 with Spec.Template.Spec.Version as *string (nil-checked, TrimPrefix). Target moved MachinePool to cluster-api/api/core/v1beta2 with Version as a non-pointer string ("" check). This is a semantic rewrite (pointer->value + type-namespace move), not a mechanical resolve — high behavior-loss risk. Human dropped as SKIP at PR #282 Gate-1 — accepted behavior change; risk downgraded to L because commit is not being re-applied.
 # ── reviewer-applied 2026-07-10 ──
 26a36662     L     reviewer-applied: New fork commit (LB health-check thresholds), engine auto-SKIP as patch-equivalent in v1.12.0. VERIFIED: v1.12.0 cloud/scope/cluster.go carries HealthyThreshold=1/UnhealthyThreshold=6 matching fork. No re-apply needed; low risk. Confirm via drift-diff at CVE gate.
+# --- reviewer-applied 2026-12-18 (PR #334 round 1) ---
+# (rows above this block are v1.12 cycle, pre-replay SHAs — kept as history; they match nothing in F..S)
+4b3ee2a0     M     reviewer-applied: webhook/controller split in main.go (webhook-port default 0). Clean on T, but alone it removes probes in controller mode -> CrashLoop unless a4582002 also lands; vendorcrd :9443 deployment split must match (verify via vendorcrd-sync verify --provider gcp)
+a4582002     M     reviewer-applied: controller-mode healthz/readyz ping. DROPPING it while keeping 4b3ee2a0 = HIGH regression (kubelet CrashLoop, fixed in PR #299). As PICK-RESOLVE: low mechanical risk
+91961567     L     reviewer-applied: route-delete fix; T networks pkg unchanged v1.12.0..v1.13.1 and has no route cleanup; fix applies clean; k8s-cloud-provider v1.34.0 same in S and T (Routes() available)
+a9a998e2     M     reviewer-applied: upstream 448b40c1 already fixed the template.spec reference; residual fork delta = ipForwarding nil-tolerance only. Re-applying the fork file wholesale would REGRESS upstream's typed-admission refactor (4d5e2f55) and RemoveNestedField fix
+02904465     L     reviewer-applied: Spectro CICD (Dockerfile/Makefile/spectro-release.yaml). Fork-owned; resolver must keep T's tool versions (controller-gen v0.20.0, golangci v2.12.2, envtest 1.35.0, kubectl v1.35.0) and only re-add spectro blocks
+481b67c8     L     reviewer-applied: runner yaml, mechanical, downstream of 02904465
+2918ce51     L     reviewer-applied: builder image path, 1 line, downstream of 02904465
