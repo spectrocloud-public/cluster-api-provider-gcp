@@ -70,3 +70,6 @@ e41bf6ae  # human: DROP/SKIP — NodePoolVersion (*string->string) rewrite NOT c
 
 # --- reviewer-applied 2026-12-18 (PR #334 round 1) ---
 593650d1   # reviewer-applied: CVE bump x/net->v0.55.0 FULLY SUPERSEDED by v1.13.1 go.mod: x/net v0.57.0, x/crypto v0.54.0(>=0.52), x/mod v0.38.0(>=0.35), x/sys v0.47(>=0.45), x/term v0.45(>=0.43), x/text v0.40(>=0.37), x/tools v0.48(>=0.44), x/sync v0.22(>=0.20), go 1.25.8(>=1.25.0)
+
+# --- reviewer-applied 2026-12-18 (PR #334 round 2 verdict) ---
+a4447bc0   # reviewer-applied (PR #334 r2): go directive 1.26.4 for GO-2026-5037/5038/5039 — SUPERSEDED: vuln.go.dev fixed=1.25.11 for all three; T pins toolchain go1.25.11 (Makefile GOLANG_VERSION 1.25.11, Dockerfile golang:1.25.11). go1.26.4 is itself still vulnerable (GO-2026-5942, -7052...), so the Patch-G gate re-derives the Go floor at execute

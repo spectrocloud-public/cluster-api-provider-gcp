@@ -54,3 +54,6 @@ cf4d2449  F3  SKIP           docs clusterclass — upstream
 53f416b7  F2  PICK           reviewer-applied: backport.yaml — patch-id EQUAL to b5f20633 (human PICK @ PR #282); fork-only CI file absent in T
 282aec27  F2  PICK           reviewer-applied: PCP-1277 remove Ready event — same commit as 49615abe (human PICK @ PR #282); 1-line removal, applies clean, `record` import still used
 91961567  F2  PICK           reviewer-applied: route-delete fix — same commit as 0c6fb0e0; T has NO route deletion in networks.Delete (KEEP). Upstream did not touch cloud/services/compute/networks over F..T (empty diff)
+# --- reviewer-applied 2026-12-18 (PR #334 round 2 verdict) ---
+07401064  M   PICK           reviewer-applied (PR #334 r2): CAPx memory scaffolding under .claude/memory/ — fork-owned; T has only .claude/skills/
+af867085  M   PICK           reviewer-applied (PR #334 r2): capi-upgrade.conf quoting fix under .claude/memory/conf — fork-owned

@@ -17,6 +17,9 @@ e41bf6ae     L     F4 Instance Size / NodePoolVersion. CONTRACT-CROSSING: source
 a4582002     M     reviewer-applied: controller-mode healthz/readyz ping. DROPPING it while keeping 4b3ee2a0 = HIGH regression (kubelet CrashLoop, fixed in PR #299). As PICK-RESOLVE: low mechanical risk
 91961567     L     reviewer-applied: route-delete fix; T networks pkg unchanged v1.12.0..v1.13.1 and has no route cleanup; fix applies clean; k8s-cloud-provider v1.34.0 same in S and T (Routes() available)
 a9a998e2     M     reviewer-applied: upstream 448b40c1 already fixed the template.spec reference; residual fork delta = ipForwarding nil-tolerance only. Re-applying the fork file wholesale would REGRESS upstream's typed-admission refactor (4d5e2f55) and RemoveNestedField fix
-02904465     L     reviewer-applied: Spectro CICD (Dockerfile/Makefile/spectro-release.yaml). Fork-owned; resolver must keep T's tool versions (controller-gen v0.20.0, golangci v2.12.2, envtest 1.35.0, kubectl v1.35.0) and only re-add spectro blocks
+02904465     M     reviewer-applied (PR #334 r2): Spectro CICD. Carries BUILDER_GOLANG_VERSION ?= 1.24 and TAG ?= v1.8.1-spectro — 1.24 build-base cannot build T (go 1.25.8) under GOTOOLCHAIN=local. RESOLVER: keep T's GOLANG_VERSION 1.25.11 / GOLANG_DIRECTIVE_VERSION 1.25.8 and tool versions; set BUILDER_GOLANG_VERSION to the Go line the Patch-G gate lands on (>=1.25; 1.26 known to exist on hardened-images); set TAG ?= v1.13.1-spectro-${SPECTRO_VERSION} (fc70d977's v1.12.0 TAG is not carried)
 481b67c8     L     reviewer-applied: runner yaml, mechanical, downstream of 02904465
 2918ce51     L     reviewer-applied: builder image path, 1 line, downstream of 02904465
+# --- reviewer-applied 2026-12-18 (PR #334 round 2 verdict) ---
+a4447bc0     L     reviewer-applied (PR #334 r2): SKIP-superseded — stdlib CVEs 5037/5038/5039 fixed in T's go1.25.11 (vuln.go.dev). POST-CONDITION (Patch G): `go version manager` in the built image must clear all stdlib GO- IDs
+593650d1     L     reviewer-applied (PR #334 r2): SKIP-superseded — every module it bumped is >= in T (x/net 0.57.0 >= 0.55.0 etc.); was missing from Regression Watch
