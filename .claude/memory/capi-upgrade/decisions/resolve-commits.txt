@@ -11,3 +11,18 @@ e97ddf43   # Spectro CICD integration — conflict on Dockerfile, Makefile (mech
 0c6fb0e0   # Resolved route delete issue — conflict on cloud/services/compute/networks/{reconcile,service}.go
 38428b73   # PCP-268 GCPMachineTemplate ref fix — conflict on webhooks/gcpmachinetemplate_webhook.go
 eb9fc94c   # Self-hosted runner changes — conflict on .github/workflows/spectro-release.yaml (downstream of e97ddf43)
+
+# --- reviewer-applied 2026-12-18 (PR #334 round 1): re-key PR #282 Gate-1 PICK-RESOLVE decisions onto the v1.12-replayed SHAs ---
+# (rows above this block are v1.12 cycle, pre-replay SHAs — kept as history; they match nothing in F..S)
+02904465   # reviewer-applied: Spectro CICD integration — same commit as e97ddf43 (human PICK-RESOLVE @ PR #282); conflict = Dockerfile/Makefile. RESOLVER (r4): Go floor go1.26.12 UNCONDITIONALLY (Go 1.25 is EOL: go.dev/dl lists only go1.26.12/go1.27.5; S already ships 1.26.4 / BUILDER 1.26). GOLANG_VERSION >= 1.26.12 (or the Patch-G gate's higher pick); go.mod toolchain >= go1.26.12; GOLANG_DIRECTIVE_VERSION keep T's 1.25.8 unless a dep needs higher; BUILDER_GOLANG_VERSION = the chosen Go major.minor, never below 1.26; Dockerfile golang image follows; TAG ?= v1.13.1-spectro-${SPECTRO_VERSION}
+481b67c8   # reviewer-applied: Self-hosted runner — patch-id EQUAL to eb9fc94c (human PICK-RESOLVE @ PR #282); conflicts only because spectro-release.yaml is created by 02904465
+2918ce51   # reviewer-applied: Dockerfile builder-image path (hardened-images) — fork-owned build wiring; downstream of 02904465 (applies clean on 02904465's Dockerfile)
+a9a998e2   # reviewer-applied: PCP-268 GCPMachineTemplate ref fix — same commit as 38428b73 (human PICK-RESOLVE @ PR #282). RESOLVER: keep upstream 448b40c1 RemoveNestedField loop + typed admission (4d5e2f55); add the ipForwarding nil-tolerance (RemoveNestedField(new,"template","spec","ipForwarding") when old has none). r3: fork compared spec.template.spec ONLY, so spec.template.metadata edits were allowed; T compares whole spec and REJECTS them — keep T's stricter behavior unless the human (PR #334 r3) says to also ignore template.metadata. Do NOT take fork file wholesale (would REGRESS + not compile)
+a4582002   # reviewer-applied: /healthz+/readyz in controller-only mode (CrashLoop fix) — mandatory companion of 4b3ee2a0; applies clean once 4b3ee2a0 lands
+
+# --- human-applied 2026-12-18 (PR #334, @AmitSahastra) — EXECUTOR NOTE, not a commit decision ---
+# CAPI dependency lockstep: the plan pins sigs.k8s.io/cluster-api v1.13.2 (T's go.mod), but palette master
+# is on cluster-api v1.13.3 (spectrocloud-public fork, v1.13.3-spectro-4.10.1) and summary.json has
+# core_baseline_version="". At execute, bump CAPG's sigs.k8s.io/cluster-api (+ test module) to v1.13.3,
+# or to the core baseline the Coordinator pins (CAPI_BASELINE_VERSION) if one is set, then go mod tidy +
+# the build-green loop. Logged as a remediation delta for Gate 2, like a Patch-G bump.

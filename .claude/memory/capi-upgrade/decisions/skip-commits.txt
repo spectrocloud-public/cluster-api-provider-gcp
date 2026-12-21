@@ -67,3 +67,15 @@ a7a2398b   # PCP-6787 Fix CVEs — go.mod/go.sum conflict; superseded by CAPI v1
 
 # --- human Gate-1 decision (PR #282, 2026-07-07) ---
 e41bf6ae  # human: DROP/SKIP — NodePoolVersion (*string->string) rewrite NOT carried; accepted behavior change vs core/v1beta2 MachinePool
+
+# --- reviewer-applied 2026-12-18 (PR #334 round 1) ---
+593650d1   # reviewer-applied: CVE bump x/net->v0.55.0 FULLY SUPERSEDED by v1.13.1 go.mod: x/net v0.57.0, x/crypto v0.54.0(>=0.52), x/mod v0.38.0(>=0.35), x/sys v0.47(>=0.45), x/term v0.45(>=0.43), x/text v0.40(>=0.37), x/tools v0.48(>=0.44), x/sync v0.22(>=0.20), go 1.25.8(>=1.25.0)
+
+# --- reviewer-applied 2026-12-18 (PR #334 round 2 verdict) ---
+a4447bc0   # reviewer-applied (PR #334 r2): go directive 1.26.4 for GO-2026-5037/5038/5039 — SUPERSEDED: vuln.go.dev fixed=1.25.11 for all three; T pins toolchain go1.25.11 (Makefile GOLANG_VERSION 1.25.11, Dockerfile golang:1.25.11). go1.26.4 is itself still vulnerable (GO-2026-5942, -7052...), so the Patch-G gate re-derives the Go floor at execute
+
+# --- human-applied 2026-12-18 (PR #334 Gate-1 decisions by @AmitSahastra: Q1=B, Q2=A) ---
+45e54efa   # human (PR #334): Makefile Go vars 1.26.4 — superseded; Go vars are set by the 02904465 resolver note + Patch-G gate (Q1-B)
+36891724   # human (PR #334): GOTOOLCHAIN=auto for go1.26.4 — re-add only if the chosen build-base Go < go.mod toolchain after Patch-G (Q1-B)
+fc70d977   # human (PR #334): dep churn + stale TAG v1.12.0 — residual (grpc 1.83.1, otel 1.44.0, cel 0.25.2) below Patch-G floor; TAG set by 02904465 resolver (Q2-A)
+e84b4d3a   # human (PR #334): "Fixing vulns" — residual (x/crypto 0.55, x/net 0.58, x/text 0.41, grpc 1.83.2) <= Patch-G floor (Q2-A)

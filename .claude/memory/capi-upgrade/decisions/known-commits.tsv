@@ -48,3 +48,14 @@ ad62434c  F3  SKIP           docs e2e guide — upstream
 d7fdb038  F3  SKIP           docs link fix — upstream
 cf4d2449  F3  SKIP           docs clusterclass — upstream
 85a7d941  F3  SKIP           docs restructure — upstream
+# --- reviewer-applied 2026-12-18 (PR #334 round 1): re-key of 3efd0cd7 etc. after the v1.12 replay ---
+# (rows above this block are v1.12 cycle, pre-replay SHAs — kept as history; they match nothing in F..S)
+4b3ee2a0  M   PICK-RESOLVE   reviewer-applied: exclusive webhook + reconcilers (:9443 split). patch-id EQUAL to 3efd0cd7 (human PICK @ PR #282). Applies clean on v1.13.1 (only upstream main.go change F..T = ad19c5dc recorder rename, non-overlapping). PICK-RESOLVE (not PICK) so it stays on Regression Watch; must land with a4582002
+53f416b7  F2  PICK           reviewer-applied: backport.yaml — patch-id EQUAL to b5f20633 (human PICK @ PR #282); fork-only CI file absent in T
+282aec27  F2  PICK           reviewer-applied: PCP-1277 remove Ready event — same commit as 49615abe (human PICK @ PR #282); 1-line removal, applies clean, `record` import still used
+91961567  F2  PICK           reviewer-applied: route-delete fix — same commit as 0c6fb0e0; T has NO route deletion in networks.Delete (KEEP). Upstream did not touch cloud/services/compute/networks over F..T (empty diff)
+# --- reviewer-applied 2026-12-18 (PR #334 round 2 verdict) ---
+07401064  M   PICK           reviewer-applied (PR #334 r2): CAPx memory scaffolding under .claude/memory/ — fork-owned; T has only .claude/skills/
+af867085  M   PICK           reviewer-applied (PR #334 r2): capi-upgrade.conf quoting fix under .claude/memory/conf — fork-owned
+# --- human-applied 2026-12-18 (PR #334 Gate-1 decision by @AmitSahastra: Q3=A) ---
+ea433395  M*  PICK           human (PR #334 Q3-A): v1.12-cycle ledgers + parity notes (history; skip-commits comments cite notes/parity/capi-1.12-parity.md). Code PR MUST also carry the Gate-1-approved v1.13.1 ledgers, or the next cycle starts from v1.12 decisions only
