@@ -33,8 +33,8 @@ export GOPROXY
 export GO111MODULE=on
 
 # Go version
-GOLANG_VERSION := 1.25.11
-GOLANG_DIRECTIVE_VERSION ?= 1.25.8
+GOLANG_VERSION := 1.26.12
+GOLANG_DIRECTIVE_VERSION ?= 1.26.0
 
 # Kubebuilder
 export KUBEBUILDER_ENVTEST_KUBERNETES_VERSION ?= 1.35.0
@@ -145,7 +145,7 @@ ifeq ($(FIPS_ENABLE),yes)
   RELEASE_LOC := release-fips
 endif
 SPECTRO_VERSION ?= 4.0.0-dev
-TAG ?= v1.8.1-spectro-${SPECTRO_VERSION}
+TAG ?= v1.13.1-spectro-${SPECTRO_VERSION}
 
 REGISTRY ?= gcr.io/spectro-dev-public/$(USER)/${RELEASE_LOC}
 ARCH ?= amd64
